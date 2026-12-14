@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f766e" />
+    <title>Prompt Vault</title>
+    <script>
+      // Apply the saved UI language before first paint to avoid an LTR/RTL flash.
+      (function () {
+        try {
+          var l = localStorage.getItem('pv.lang') || ((navigator.language || '').toLowerCase().indexOf('he') === 0 ? 'he' : 'en');
+          document.documentElement.lang = l === 'he' ? 'he' : 'en';
+          document.documentElement.dir = l === 'he' ? 'rtl' : 'ltr';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

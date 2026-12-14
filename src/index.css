@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Hebrew', Arial, 'Helvetica Neue', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  --color-brand-50: #f0fdfa;
+  --color-brand-100: #ccfbf1;
+  --color-brand-500: #14b8a6;
+  --color-brand-600: #0d9488;
+  --color-brand-700: #0f766e;
+  --color-brand-800: #115e59;
+}
+
+html, body, #root { height: 100%; }
+body { -webkit-tap-highlight-color: transparent; }
+
+/* Placeholder token highlight inside prompt text */
+.ph {
+  background: #ccfbf1;
+  color: #115e59;
+  border-radius: 4px;
+  padding: 0 2px;
+  font-weight: 600;
+  unicode-bidi: isolate;
+}
+.ph-filled { background: #fef3c7; color: #92400e; }
+
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop-in { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes slide-from-right { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes slide-from-left { from { transform: translateX(-100%); } to { transform: none; } }
+
+.anim-backdrop { animation: fade-in .15s ease-out; }
+.anim-sheet { animation: sheet-up .22s cubic-bezier(.2,.8,.2,1); }
+/* Drawers slide in from the logical end edge (right in LTR, left in RTL). */
+.anim-drawer-end { animation: sheet-up .22s cubic-bezier(.2,.8,.2,1); }
+/* Navigation drawer slides in from the logical start edge. */
+.anim-drawer-start { animation: slide-from-left .22s cubic-bezier(.2,.8,.2,1); }
+[dir='rtl'] .anim-drawer-start { animation-name: slide-from-right; }
+
+@media (min-width: 768px) {
+  .anim-sheet { animation: pop-in .15s ease-out; }
+  .anim-drawer-end { animation-name: slide-from-right; }
+  [dir='rtl'] .anim-drawer-end { animation-name: slide-from-left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-backdrop, .anim-sheet, .anim-drawer-end, .anim-drawer-start { animation: none; }
+}
