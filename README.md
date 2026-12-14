@@ -51,12 +51,24 @@ npm run deploy     # builds, then deploys hosting + Firestore rules
 
 Your app is now at `https://<project-id>.web.app`. On a phone, use your browser's **Add to Home Screen** to open it like an app.
 
+### 4b. Or host on GitHub Pages instead
+
+The workflow `.github/workflows/pages.yml` builds the app and publishes it to `https://<user>.github.io/<repo>/` on every push to the default branch. Firebase still provides login and the database; GitHub only serves the files.
+
+1. **Repo → Settings → Pages → Build and deployment → Source: GitHub Actions.**
+2. **Repo → Settings → Secrets and variables → Actions → Variables tab** → add the six `VITE_FIREBASE_*` values from your `.env.local` as *repository variables*. They are not secret: Firebase web config is always visible in the site's JavaScript.
+3. **Actions → Deploy to GitHub Pages → Run workflow** (or push a commit).
+4. Firebase Console → **Authentication → Settings → Authorized domains → Add domain** `<user>.github.io`.
+5. You still deploy the Firestore rules once from your computer with `npm run deploy:rules`.
+
+Firebase Hosting's extra security headers from `firebase.json` don't apply on GitHub Pages; the app works the same either way.
+
 ### 5. Recommended hardening (optional)
 
 - **Stop strangers from creating accounts.** The app has no sign-up screen, but anyone who has your public web config could still create an account through Firebase's API. They would only ever see their own empty vault, never your data. To close this completely, pick either option:
   - Upgrade Auth to *Firebase Authentication with Identity Platform* (free tier available), then **Authentication → Settings → User actions → uncheck "Enable create (sign-up)"**; or
   - Lock the rules to your own UID: copy your UID from **Authentication → Users**, uncomment the `request.auth.uid == 'YOUR_UID'` line in `firestore.rules`, and run `npm run deploy:rules`.
-- **Restrict the API key** in Google Cloud Console → APIs & Services → Credentials to your hosting domains (`<project-id>.web.app`, `<project-id>.firebaseapp.com`, `localhost`).
+- **Restrict the API key** in Google Cloud Console → APIs & Services → Credentials to your hosting domains (`<project-id>.web.app`, `<project-id>.firebaseapp.com`, `<user>.github.io` if you use GitHub Pages, `localhost`).
 - The **password reset email** template can be edited (including in Hebrew) under **Authentication → Templates**.
 
 ## Development
