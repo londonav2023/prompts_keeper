@@ -9,6 +9,7 @@ A private, bilingual (עברית RTL / English LTR) web app for storing, organiz
 - **One-click copy.** A prompt with `{{variables}}` opens a *Fill variables* dialog with a live preview. *Copy raw* copies the template unchanged. A variable left empty stays as `{{name}}` in the copied text.
 - **Search, filter and sort**, all done in the browser: search across title, body, tags and notes; filter by category or by tags (match all or any); sort five ways. Pinned prompts always stay on top.
 - **Hebrew / English UI.** The interface mirrors fully. Each prompt's text picks its own direction (`dir="auto"`), so English and Hebrew prompts both display correctly in either language.
+- **Dark / light mode.** A sun/moon button in the top bar and on the sign-in screen. Until you choose, the app follows your device's setting; after that your choice is remembered on that device.
 - **Offline cache.** Saved prompts stay searchable and copyable during short network drops. Edits made offline sync when you reconnect.
 - **Export** to JSON (a full backup) or Markdown (readable, grouped by category). There is no import.
 - **Responsive layout:** a sidebar on desktop; on mobile, a slide-over menu, a floating **+** button and bottom sheets.
@@ -93,6 +94,7 @@ src/
   lib/filter.ts          In-memory search / filter / pinned-first sort
   lib/export.ts          JSON + Markdown backup builders
   i18n/                  en + he dictionaries, <html lang/dir> switching
+  theme.ts               Dark/light mode (class on <html>, saved in localStorage)
   components/            UI (VaultApp shell, Sidebar, TopBar, PromptCard, PromptForm, dialogs)
 firestore.rules          Owner-only access + field validation
 tests/                   Security-rules tests

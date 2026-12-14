@@ -30,11 +30,11 @@ export function TagInput({ value, onChange, suggestions }: { value: string[]; on
 
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2 py-1.5 focus-within:border-brand-600 focus-within:ring-2 focus-within:ring-brand-600/20">
+      <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-2 py-1.5 focus-within:border-brand-600 focus-within:ring-2 focus-within:ring-brand-600/20">
         {value.map((tag) => (
-          <span key={tag} className="inline-flex items-center gap-1 rounded-full bg-slate-100 py-0.5 ps-2.5 pe-1 text-sm text-slate-700">
+          <span key={tag} className="inline-flex items-center gap-1 rounded-full bg-slate-100 dark:bg-slate-800 py-0.5 ps-2.5 pe-1 text-sm text-slate-700 dark:text-slate-300">
             <bdi>#{tag}</bdi>
-            <button type="button" className="rounded-full p-0.5 hover:bg-slate-200" onClick={() => onChange(value.filter((x) => x !== tag))} aria-label={`${t('nav.close')} ${tag}`}>
+            <button type="button" className="rounded-full p-0.5 hover:bg-slate-200 dark:hover:bg-slate-700" onClick={() => onChange(value.filter((x) => x !== tag))} aria-label={`${t('nav.close')} ${tag}`}>
               <XIcon width={14} height={14} />
             </button>
           </span>

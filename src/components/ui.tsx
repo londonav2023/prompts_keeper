@@ -10,14 +10,14 @@ export const btn = {
   primary:
     'inline-flex items-center justify-center gap-2 rounded-lg bg-brand-700 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:opacity-50 min-h-10',
   secondary:
-    'inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:opacity-50 min-h-10',
+    'inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:opacity-50 min-h-10',
   danger:
     'inline-flex items-center justify-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 min-h-10',
-  icon: 'inline-flex size-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-2 focus-visible:outline-brand-600',
+  icon: 'inline-flex size-9 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-800 dark:hover:text-slate-100 focus-visible:outline-2 focus-visible:outline-brand-600',
 };
 
 export const fieldBase =
-  'rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20 md:text-sm';
+  'rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2 text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20 md:text-sm';
 export const inputCls = `w-full ${fieldBase}`;
 
 // ---------- Modal / bottom sheet / drawer ----------
@@ -74,28 +74,28 @@ export function Modal({ open, onClose, title, children, footer, variant = 'dialo
 
   return (
     <div className={cx('fixed inset-0 z-50 flex items-end', isDrawer ? 'md:items-stretch md:justify-end' : 'md:items-center md:justify-center md:p-4')}>
-      <div className="anim-backdrop absolute inset-0 bg-slate-900/40" onClick={onClose} aria-hidden="true" />
+      <div className="anim-backdrop absolute inset-0 bg-slate-900/40 dark:bg-black/60" onClick={onClose} aria-hidden="true" />
       <div
         ref={panelRef}
         role="dialog"
         aria-modal="true"
         tabIndex={-1}
         className={cx(
-          'relative flex max-h-[92dvh] w-full flex-col bg-white shadow-xl outline-none',
+          'relative flex max-h-[92dvh] w-full flex-col bg-white dark:bg-slate-900 shadow-xl outline-none',
           'rounded-t-2xl',
           isDrawer ? 'anim-drawer-end md:h-full md:max-h-none md:max-w-2xl md:rounded-none' : cx('anim-sheet md:rounded-2xl', width),
         )}
       >
-        <div className="mx-auto mt-2 h-1.5 w-10 shrink-0 rounded-full bg-slate-300 md:hidden" aria-hidden="true" />
-        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200 px-5 py-3">
-          <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
+        <div className="mx-auto mt-2 h-1.5 w-10 shrink-0 rounded-full bg-slate-300 dark:bg-slate-600 md:hidden" aria-hidden="true" />
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-700 px-5 py-3">
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">{title}</h2>
           <button type="button" className={btn.icon} onClick={onClose} aria-label={t('nav.close')}>
             <XIcon />
           </button>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">{children}</div>
         {footer && (
-          <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-slate-200 px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-slate-200 dark:border-slate-700 px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
             {footer}
           </div>
         )}
@@ -127,7 +127,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             key={x.id}
             className={cx(
               'anim-sheet pointer-events-auto rounded-full px-4 py-2 text-sm font-medium text-white shadow-lg',
-              x.kind === 'error' ? 'bg-red-600' : x.kind === 'info' ? 'bg-slate-800' : 'bg-brand-700',
+              x.kind === 'error' ? 'bg-red-600' : x.kind === 'info' ? 'bg-slate-800 dark:bg-slate-200 dark:text-slate-900' : 'bg-brand-700',
             )}
           >
             {x.text}
@@ -148,5 +148,5 @@ export function CategoryDot({ color }: { color: string | null }) {
 
 export function FieldError({ children }: { children?: ReactNode }) {
   if (!children) return null;
-  return <p className="mt-1 text-xs text-red-600">{children}</p>;
+  return <p className="mt-1 text-xs text-red-600 dark:text-red-400">{children}</p>;
 }

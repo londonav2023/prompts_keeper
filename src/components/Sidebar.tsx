@@ -31,12 +31,12 @@ function NavItem({ active, onClick, icon, label, count, actions }: { active: boo
         aria-current={active ? 'true' : undefined}
         className={cx(
           'flex min-h-10 w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-sm',
-          active ? 'bg-brand-50 font-semibold text-brand-800' : 'text-slate-700 hover:bg-slate-100',
+          active ? 'bg-brand-50 dark:bg-brand-950 font-semibold text-brand-800 dark:text-brand-300' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800',
         )}
       >
         {icon}
         <span className="min-w-0 flex-1 truncate">{label}</span>
-        <span className={cx('text-xs tabular-nums', Boolean(actions) && 'group-hover:invisible group-focus-within:invisible', active ? 'text-brand-700' : 'text-slate-400')}>{count}</span>
+        <span className={cx('text-xs tabular-nums', Boolean(actions) && 'group-hover:invisible group-focus-within:invisible', active ? 'text-brand-700 dark:text-brand-400' : 'text-slate-400 dark:text-slate-500')}>{count}</span>
       </button>
       {actions && <div className="invisible absolute inset-y-0 end-1 flex items-center group-hover:visible group-focus-within:visible">{actions}</div>}
     </li>
@@ -63,7 +63,7 @@ export function Sidebar(p: Props) {
         </ul>
 
         <div className="mt-5 mb-1 flex items-center justify-between px-3">
-          <h2 className="text-xs font-semibold tracking-wide text-slate-500 uppercase">{t('nav.categories')}</h2>
+          <h2 className="text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase">{t('nav.categories')}</h2>
           <button type="button" onClick={p.onNewCategory} className={cx(btn.icon, 'size-7')} aria-label={t('nav.newCategory')} title={t('nav.newCategory')}>
             <PlusIcon width={16} height={16} />
           </button>
@@ -92,11 +92,11 @@ export function Sidebar(p: Props) {
         </ul>
 
         <div className="mt-5 mb-2 flex items-center justify-between gap-2 px-3">
-          <h2 className="text-xs font-semibold tracking-wide text-slate-500 uppercase">{t('nav.tags')}</h2>
+          <h2 className="text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase">{t('nav.tags')}</h2>
           {p.selectedTags.length > 1 && (
-            <div className="flex rounded-md border border-slate-200 p-0.5 text-[11px]" role="group">
+            <div className="flex rounded-md border border-slate-200 dark:border-slate-700 p-0.5 text-[11px]" role="group">
               {(['and', 'or'] as const).map((m) => (
-                <button key={m} type="button" onClick={() => p.onTagMode(m)} aria-pressed={p.tagMode === m} className={cx('rounded px-1.5 py-0.5', p.tagMode === m ? 'bg-slate-800 text-white' : 'text-slate-600')}>
+                <button key={m} type="button" onClick={() => p.onTagMode(m)} aria-pressed={p.tagMode === m} className={cx('rounded px-1.5 py-0.5', p.tagMode === m ? 'bg-slate-800 dark:bg-slate-200 dark:text-slate-900 text-white' : 'text-slate-600 dark:text-slate-400')}>
                   {m === 'and' ? t('nav.matchAll') : t('nav.matchAny')}
                 </button>
               ))}
@@ -104,7 +104,7 @@ export function Sidebar(p: Props) {
           )}
         </div>
         {p.tags.length === 0 ? (
-          <p className="px-3 text-sm text-slate-400">{t('nav.noTags')}</p>
+          <p className="px-3 text-sm text-slate-400 dark:text-slate-500">{t('nav.noTags')}</p>
         ) : (
           <div className="flex flex-wrap gap-1.5 px-2">
             {p.tags.map(([tag, n]) => {
@@ -115,16 +115,16 @@ export function Sidebar(p: Props) {
                   type="button"
                   onClick={() => p.onToggleTag(tag)}
                   aria-pressed={on}
-                  className={cx('rounded-full border px-2.5 py-1 text-xs', on ? 'border-brand-700 bg-brand-700 text-white' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300')}
+                  className={cx('rounded-full border px-2.5 py-1 text-xs', on ? 'border-brand-700 bg-brand-700 text-white' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-500')}
                 >
-                  <bdi>#{tag}</bdi> <span className={on ? 'text-brand-100' : 'text-slate-400'}>{n}</span>
+                  <bdi>#{tag}</bdi> <span className={on ? 'text-brand-100' : 'text-slate-400 dark:text-slate-500'}>{n}</span>
                 </button>
               );
             })}
           </div>
         )}
         {p.hasActiveFilters && (
-          <button type="button" onClick={p.onClearFilters} className="mt-4 ms-3 text-sm font-medium text-brand-700 hover:underline">
+          <button type="button" onClick={p.onClearFilters} className="mt-4 ms-3 text-sm font-medium text-brand-700 dark:text-brand-400 hover:underline">
             {t('nav.clearFilters')}
           </button>
         )}

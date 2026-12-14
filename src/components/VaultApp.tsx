@@ -19,7 +19,7 @@ import { extractVariables } from '../lib/placeholders';
 import { writeClipboard } from '../lib/clipboard';
 import { backupFileName, buildJsonExport, buildMarkdownExport, downloadText } from '../lib/export';
 import { Sidebar } from './Sidebar';
-import { ExportMenu, LanguageSwitch, MenuButton, SearchBox, SignOutButton, SortSelect, SORT_KEYS } from './TopBar';
+import { ExportMenu, LanguageSwitch, ThemeToggle, MenuButton, SearchBox, SignOutButton, SortSelect, SORT_KEYS } from './TopBar';
 import { PromptCard } from './PromptCard';
 import { PromptForm } from './PromptForm';
 import { CategoryDialog, ConfirmDialog, FillVariablesDialog, ManualCopyDialog } from './Dialogs';
@@ -244,10 +244,10 @@ export function VaultApp({ user }: { user: User }) {
   return (
     <div className="flex h-full">
       {/* Desktop sidebar: fixed 260px on the logical start edge */}
-      <aside className="hidden w-[260px] shrink-0 flex-col border-e border-slate-200 bg-white lg:flex">
-        <div className="flex h-16 items-center gap-2.5 border-b border-slate-200 px-4">
+      <aside className="hidden w-[260px] shrink-0 flex-col border-e border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 lg:flex">
+        <div className="flex h-16 items-center gap-2.5 border-b border-slate-200 dark:border-slate-700 px-4">
           <VaultIcon width={28} height={28} />
-          <span className="font-bold text-slate-900">{t('appName')}</span>
+          <span className="font-bold text-slate-900 dark:text-slate-100">{t('appName')}</span>
         </div>
         <div className="min-h-0 flex-1">{sidebar}</div>
       </aside>
@@ -255,20 +255,20 @@ export function VaultApp({ user }: { user: User }) {
       {/* Mobile / tablet navigation drawer */}
       {navOpen && (
         <div className="fixed inset-0 z-40 lg:hidden">
-          <div className="anim-backdrop absolute inset-0 bg-slate-900/40" onClick={() => setNavOpen(false)} />
-          <aside className="anim-drawer-start absolute inset-y-0 start-0 flex w-[85vw] max-w-[300px] flex-col bg-white shadow-xl">
-            <div className="flex h-14 items-center gap-2.5 border-b border-slate-200 px-4">
+          <div className="anim-backdrop absolute inset-0 bg-slate-900/40 dark:bg-black/60" onClick={() => setNavOpen(false)} />
+          <aside className="anim-drawer-start absolute inset-y-0 start-0 flex w-[85vw] max-w-[300px] flex-col bg-white dark:bg-slate-900 shadow-xl">
+            <div className="flex h-14 items-center gap-2.5 border-b border-slate-200 dark:border-slate-700 px-4">
               <VaultIcon width={26} height={26} />
-              <span className="flex-1 font-bold text-slate-900">{t('appName')}</span>
+              <span className="flex-1 font-bold text-slate-900 dark:text-slate-100">{t('appName')}</span>
               <button type="button" className={btn.icon} onClick={() => setNavOpen(false)} aria-label={t('nav.close')}>
                 <XIcon />
               </button>
             </div>
             <div className="min-h-0 flex-1">{sidebar}</div>
-            <div className="flex flex-col gap-2 border-t border-slate-200 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+            <div className="flex flex-col gap-2 border-t border-slate-200 dark:border-slate-700 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
               <ExportMenu onExport={doExport} />
               <SignOutButton full onClick={() => void logOut()} />
-              <p className="truncate text-center text-xs text-slate-400" dir="ltr">{user.email}</p>
+              <p className="truncate text-center text-xs text-slate-400 dark:text-slate-500" dir="ltr">{user.email}</p>
             </div>
           </aside>
         </div>
@@ -276,7 +276,7 @@ export function VaultApp({ user }: { user: User }) {
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top utility bar */}
-        <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b border-slate-200 bg-white/95 px-3 backdrop-blur lg:h-16 lg:gap-3 lg:px-6">
+        <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 px-3 backdrop-blur lg:h-16 lg:gap-3 lg:px-6">
           <MenuButton onClick={() => setNavOpen(true)} />
           <SearchBox ref={searchRef} value={query} onChange={setQuery} />
           <SortSelect value={sort} onChange={setSort} className="hidden md:block" />
@@ -284,6 +284,7 @@ export function VaultApp({ user }: { user: User }) {
             <ExportMenu onExport={doExport} />
           </div>
           <LanguageSwitch />
+          <ThemeToggle />
           <div className="hidden lg:block">
             <SignOutButton onClick={() => void logOut()} />
           </div>
@@ -292,10 +293,10 @@ export function VaultApp({ user }: { user: User }) {
         <main className="min-h-0 flex-1 overflow-y-auto">
           <div className="mx-auto max-w-[1400px] px-3 py-4 pb-28 lg:px-6 lg:py-6 lg:pb-10">
             <div className="mb-4 flex flex-wrap items-center gap-2">
-              <h1 className="text-lg font-semibold text-slate-900 lg:text-xl">
+              <h1 className="text-lg font-semibold text-slate-900 dark:text-slate-100 lg:text-xl">
                 <bdi>{activeCategoryName}</bdi>
               </h1>
-              <span className="text-sm text-slate-500">{t('list.count', { count: visible.length })}</span>
+              <span className="text-sm text-slate-500 dark:text-slate-400">{t('list.count', { count: visible.length })}</span>
               {selectedTags.map((tag) => (
                 <button key={tag} type="button" onClick={() => toggleTag(tag)} className="inline-flex items-center gap-1 rounded-full bg-brand-700 py-0.5 ps-2.5 pe-1.5 text-xs text-white">
                   <bdi>#{tag}</bdi>
@@ -303,12 +304,12 @@ export function VaultApp({ user }: { user: User }) {
                 </button>
               ))}
               {selectedTags.length > 1 && (
-                <button type="button" onClick={() => setTagMode(tagMode === 'and' ? 'or' : 'and')} className="rounded-full border border-slate-300 px-2 py-0.5 text-xs text-slate-600">
+                <button type="button" onClick={() => setTagMode(tagMode === 'and' ? 'or' : 'and')} className="rounded-full border border-slate-300 dark:border-slate-600 px-2 py-0.5 text-xs text-slate-600 dark:text-slate-400">
                   {tagMode === 'and' ? t('nav.matchAll') : t('nav.matchAny')}
                 </button>
               )}
               {hasActiveFilters && (
-                <button type="button" onClick={clearFilters} className="text-sm font-medium text-brand-700 hover:underline">
+                <button type="button" onClick={clearFilters} className="text-sm font-medium text-brand-700 dark:text-brand-400 hover:underline">
                   {t('nav.clearFilters')}
                 </button>
               )}
@@ -316,20 +317,20 @@ export function VaultApp({ user }: { user: User }) {
             </div>
 
             {fromCache && !loading && typeof navigator !== 'undefined' && !navigator.onLine && (
-              <div className="mb-4 flex items-center gap-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">
+              <div className="mb-4 flex items-center gap-2 rounded-lg bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-sm text-amber-800 dark:text-amber-200">
                 <CloudOffIcon width={16} height={16} />
                 {t('top.offline')}
               </div>
             )}
-            {error && <div className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{t('toast.error', { message: error })}</div>}
+            {error && <div className="mb-4 rounded-lg bg-red-50 dark:bg-red-950/40 px-3 py-2 text-sm text-red-700 dark:text-red-300">{t('toast.error', { message: error })}</div>}
 
             {loading ? (
-              <p className="py-20 text-center text-slate-500">{t('list.loading')}</p>
+              <p className="py-20 text-center text-slate-500 dark:text-slate-400">{t('list.loading')}</p>
             ) : prompts.length === 0 ? (
               <div className="mx-auto max-w-md py-16 text-center">
                 <VaultIcon width={56} height={56} className="mx-auto opacity-80" />
                 <h2 className="mt-4 text-lg font-semibold">{t('list.emptyTitle')}</h2>
-                <p className="mt-2 text-sm text-slate-500">{t('list.emptyBody', { example: '{{topic}}' })}</p>
+                <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{t('list.emptyBody', { example: '{{topic}}' })}</p>
                 <button type="button" onClick={openNew} className={cx(btn.primary, 'mt-6')}>
                   <PlusIcon width={18} height={18} />
                   {t('nav.newPrompt')}
@@ -337,7 +338,7 @@ export function VaultApp({ user }: { user: User }) {
               </div>
             ) : visible.length === 0 ? (
               <div className="py-16 text-center">
-                <p className="text-slate-500">{t('list.noResults')}</p>
+                <p className="text-slate-500 dark:text-slate-400">{t('list.noResults')}</p>
                 <button type="button" onClick={clearFilters} className={cx(btn.secondary, 'mt-4')}>{t('nav.clearFilters')}</button>
               </div>
             ) : (

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { isFirebaseConfigured } from './firebase';
 import { useAuthUser } from './data/auth';
 import { AuthScreen } from './components/AuthScreen';
-import { LanguageSwitch } from './components/TopBar';
+import { LanguageSwitch, ThemeToggle } from './components/TopBar';
 import { VaultIcon } from './components/icons';
 import { ToastProvider } from './components/ui';
 
@@ -23,10 +23,10 @@ function SetupNeeded() {
   const { t } = useTranslation();
   return (
     <div className="flex min-h-full flex-col items-center justify-center gap-4 p-6 text-center">
-      <div className="absolute top-4 end-4"><LanguageSwitch /></div>
+      <div className="absolute top-4 end-4 flex items-center gap-2"><ThemeToggle /><LanguageSwitch /></div>
       <VaultIcon width={56} height={56} />
       <h1 className="text-xl font-bold">{t('setup.title')}</h1>
-      <p className="max-w-md text-slate-600">{t('setup.body')}</p>
+      <p className="max-w-md text-slate-600 dark:text-slate-400">{t('setup.body')}</p>
     </div>
   );
 }

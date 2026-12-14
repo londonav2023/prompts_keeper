@@ -145,6 +145,7 @@ const en = {
     error: 'Something went wrong: {{message}}',
   },
   lang: { he: 'עברית', en: 'EN', switch: 'Language' },
+  theme: { toDark: 'Switch to dark mode', toLight: 'Switch to light mode' },
 };
 
 export default en;

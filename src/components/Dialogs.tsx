@@ -27,10 +27,10 @@ function FillInner({ prompt, onClose, onCopy }: { prompt: Prompt; onClose: () =>
       open
       onClose={onClose}
       size="lg"
-      title={<span dir="auto">{t('fill.title')} · <bdi className="font-normal text-slate-600">{prompt.title}</bdi></span>}
+      title={<span dir="auto">{t('fill.title')} · <bdi className="font-normal text-slate-600 dark:text-slate-400">{prompt.title}</bdi></span>}
       footer={
         <>
-          {emptyCount > 0 && <p className="me-auto text-xs text-amber-700">{t('fill.emptyWarning', { count: emptyCount })}</p>}
+          {emptyCount > 0 && <p className="me-auto text-xs text-amber-700 dark:text-amber-400">{t('fill.emptyWarning', { count: emptyCount })}</p>}
           <button type="button" className={btn.secondary} onClick={() => onCopy(prompt.content)}>{t('fill.copyRaw')}</button>
           <button type="submit" form="fill-form" className={btn.primary}>
             <CopyIcon width={18} height={18} />
@@ -49,7 +49,7 @@ function FillInner({ prompt, onClose, onCopy }: { prompt: Prompt; onClose: () =>
       >
         {vars.map((name, i) => (
           <div key={name}>
-            <label htmlFor={`fv-${i}`} className="mb-1 block text-sm font-medium text-slate-700">
+            <label htmlFor={`fv-${i}`} className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
               <bdi className="ph">{name}</bdi>
             </label>
             {/* textarea so multi-line values can be pasted; Ctrl/⌘+Enter submits */}
@@ -72,8 +72,8 @@ function FillInner({ prompt, onClose, onCopy }: { prompt: Prompt; onClose: () =>
           </div>
         ))}
         <div>
-          <p className="mb-1 text-sm font-medium text-slate-700">{t('fill.preview')}</p>
-          <div dir="auto" className="max-h-64 overflow-y-auto rounded-lg border border-slate-200 bg-slate-50 p-3 text-start font-mono text-[13px] leading-relaxed whitespace-pre-wrap break-words text-slate-800">
+          <p className="mb-1 text-sm font-medium text-slate-700 dark:text-slate-300">{t('fill.preview')}</p>
+          <div dir="auto" className="max-h-64 overflow-y-auto rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3 text-start font-mono text-[13px] leading-relaxed whitespace-pre-wrap break-words text-slate-800 dark:text-slate-200">
             <HighlightedText text={prompt.content} values={values} />
           </div>
         </div>
@@ -99,7 +99,7 @@ export function ConfirmDialog({ open, title, body, confirmLabel, onConfirm, onCl
         </>
       }
     >
-      <p dir="auto" className="text-start text-sm text-slate-700">{body}</p>
+      <p dir="auto" className="text-start text-sm text-slate-700 dark:text-slate-300">{body}</p>
     </Modal>
   );
 }
@@ -120,7 +120,7 @@ export function ManualCopyDialog({ text, onClose }: { text: string | null; onClo
   }, [text]);
   return (
     <Modal open={text !== null} onClose={onClose} title={t('manual.title')} footer={<button type="button" className={btn.primary} onClick={onClose}>{t('manual.done')}</button>}>
-      <p className="mb-2 text-sm text-slate-600">{t('manual.body')}</p>
+      <p className="mb-2 text-sm text-slate-600 dark:text-slate-400">{t('manual.body')}</p>
       <textarea ref={ref} readOnly dir="auto" rows={10} className={cx(inputCls, 'font-mono text-[13px]')} value={text ?? ''} onFocus={(e) => e.currentTarget.select()} />
     </Modal>
   );
@@ -159,18 +159,18 @@ function CategoryInner({ initial, onClose, onSave }: { initial: Category | null;
         }}
       >
         <div>
-          <label htmlFor="cat-name" className="mb-1 block text-sm font-medium text-slate-700">{t('category.name')}</label>
+          <label htmlFor="cat-name" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">{t('category.name')}</label>
           <input id="cat-name" data-autofocus dir="auto" className={inputCls} value={name} maxLength={LIMITS.categoryName} onChange={(e) => setName(e.target.value)} />
         </div>
         <fieldset>
-          <legend className="mb-2 text-sm font-medium text-slate-700">{t('category.color')}</legend>
+          <legend className="mb-2 text-sm font-medium text-slate-700 dark:text-slate-300">{t('category.color')}</legend>
           <div className="flex flex-wrap gap-2">
             {CATEGORY_COLORS.map((c) => (
               <button
                 key={c}
                 type="button"
                 onClick={() => setColor(c)}
-                className={cx('size-8 rounded-full ring-offset-2', color === c && 'ring-2 ring-slate-900')}
+                className={cx('size-8 rounded-full ring-offset-2', color === c && 'ring-2 ring-slate-900 dark:ring-slate-100')}
                 style={{ background: c }}
                 aria-label={c}
                 aria-pressed={color === c}
@@ -179,7 +179,7 @@ function CategoryInner({ initial, onClose, onSave }: { initial: Category | null;
             <button
               type="button"
               onClick={() => setColor(null)}
-              className={cx('size-8 rounded-full border-2 border-dashed border-slate-300 ring-offset-2', color === null && 'ring-2 ring-slate-900')}
+              className={cx('size-8 rounded-full border-2 border-dashed border-slate-300 dark:border-slate-600 ring-offset-2', color === null && 'ring-2 ring-slate-900 dark:ring-slate-100')}
               aria-label={t('category.noColor')}
               title={t('category.noColor')}
               aria-pressed={color === null}

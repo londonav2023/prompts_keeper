@@ -13,11 +13,13 @@
           var l = localStorage.getItem('pv.lang') || ((navigator.language || '').toLowerCase().indexOf('he') === 0 ? 'he' : 'en');
           document.documentElement.lang = l === 'he' ? 'he' : 'en';
           document.documentElement.dir = l === 'he' ? 'rtl' : 'ltr';
+          var t = localStorage.getItem('pv.theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          if (t === 'dark') { document.documentElement.classList.add('dark'); document.documentElement.style.colorScheme = 'dark'; }
         } catch (e) {}
       })();
     </script>
   </head>
-  <body class="bg-slate-50 text-slate-900 antialiased">
+  <body class="bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

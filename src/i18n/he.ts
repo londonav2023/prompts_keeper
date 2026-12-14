@@ -147,6 +147,7 @@ const he: Dict = {
     error: 'משהו השתבש: {{message}}',
   },
   lang: { he: 'עברית', en: 'EN', switch: 'שפה' },
+  theme: { toDark: 'מעבר למצב כהה', toLight: 'מעבר למצב בהיר' },
 };
 
 export default he;
