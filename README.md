@@ -56,7 +56,7 @@ Your app is now at `https://<project-id>.web.app`. On a phone, use your browser'
 The workflow `.github/workflows/pages.yml` builds the app and publishes it to `https://<user>.github.io/<repo>/` on every push to the default branch. Firebase still provides login and the database; GitHub only serves the files.
 
 1. **Repo → Settings → Pages → Build and deployment → Source: GitHub Actions.**
-2. **Repo → Settings → Secrets and variables → Actions → Variables tab** → add the six `VITE_FIREBASE_*` values from your `.env.local` as *repository variables*. They are not secret: Firebase web config is always visible in the site's JavaScript.
+2. The Firebase web config is read from the committed `.env.production`. It is not secret: Firebase web config is always visible in the site's JavaScript.
 3. **Actions → Deploy to GitHub Pages → Run workflow** (or push a commit).
 4. Firebase Console → **Authentication → Settings → Authorized domains → Add domain** `<user>.github.io`.
 5. You still deploy the Firestore rules once from your computer with `npm run deploy:rules`.
